@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Your Stay — Moffat Bay Lodge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="brand">Moffat Bay <span>Lodge</span></div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="attractions.html">Attractions</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html">Log In</a></li>
+  </ul>
+  <a class="nav-cta" href="reservation.html">Book Your Stay</a>
+</nav>
+
+<header class="hero" style="padding-bottom: 3rem;">
+  <div class="hero-inner">
+    <span class="eyebrow">Book Your Stay</span>
+    <h1 style="font-size: clamp(2rem, 4vw, 2.8rem);">Reserve your room</h1>
+    <p>Pick your dates and room type below. No payment required, just confirm to hold your reservation.</p>
+  </div>
+</header>
+
+<svg class="tideline" viewBox="0 0 1200 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,14 C150,28 300,0 450,14 C600,28 750,0 900,14 C1050,28 1150,4 1200,14 L1200,28 L0,28 Z" fill="#2F3E2E"/>
+</svg>
+
+<section>
+  <div class="form-card">
+    <form id="reservation-form">
+      <div class="form-row">
+        <div class="field">
+          <label for="checkin">Check-In Date</label>
+          <input type="date" id="checkin" required>
+        </div>
+        <div class="field">
+          <label for="checkout">Check-Out Date</label>
+          <input type="date" id="checkout" required>
+        </div>
+      </div>
+
+      <div class="field full" style="margin-bottom: 1.5rem;">
+        <label for="guests">Number of Guests</label>
+        <select id="guests">
+          <option>1 guest</option>
+          <option>2 guests</option>
+          <option>3 guests</option>
+          <option>4 guests</option>
+        </select>
+      </div>
+
+      <label style="font-size:0.85rem; font-weight:600; color: var(--moss); display:block; margin-bottom:0.75rem;">
+        Room Size
+      </label>
+      <div class="room-options">
+        <label class="room-option">
+          <input type="radio" name="room" value="120" checked>
+          <span class="room-name">Double Full Beds</span><br>
+          <span class="room-price">$120 / night</span>
+        </label>
+        <label class="room-option">
+          <input type="radio" name="room" value="135">
+          <span class="room-name">Queen</span><br>
+          <span class="room-price">$135 / night</span>
+        </label>
+        <label class="room-option">
+          <input type="radio" name="room" value="150">
+          <span class="room-name">Double Queen Beds</span><br>
+          <span class="room-price">$150 / night</span>
+        </label>
+        <label class="room-option">
+          <input type="radio" name="room" value="160">
+          <span class="room-name">King</span><br>
+          <span class="room-price">$160 / night</span>
+        </label>
+      </div>
+
+      <div class="summary-box" id="live-summary">
+        <div class="row"><span>Nights</span><span id="sum-nights">—</span></div>
+        <div class="row"><span>Room rate</span><span id="sum-rate">$120 / night</span></div>
+        <div class="row"><span>Estimated Total</span><span id="sum-total">—</span></div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Continue to Summary</button>
+        <a class="btn-secondary" style="color: var(--tide); border-color: var(--driftwood);" href="index.html">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="brand">Moffat Bay <span>Lodge</span></div>
+      <p>Joviedsa Island, San Juan Islands, WA</p>
+    </div>
+    <ul>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="attractions.html">Attractions</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <ul>
+      <li><a href="register.html">Register</a></li>
+      <li><a href="login.html">Log In</a></li>
+      <li><a href="lookup.html">Find My Reservation</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  const checkin = document.getElementById('checkin');
+  const checkout = document.getElementById('checkout');
+  const roomInputs = document.querySelectorAll('input[name="room"]');
+  const sumNights = document.getElementById('sum-nights');
+  const sumRate = document.getElementById('sum-rate');
+  const sumTotal = document.getElementById('sum-total');
+
+  function roomLabel(input) {
+    return input.closest('.room-option').querySelector('.room-name').textContent;
+  }
+
+  function updateSummary() {
+    const inDate = new Date(checkin.value);
+    const outDate = new Date(checkout.value);
+    const selected = document.querySelector('input[name="room"]:checked');
+    const rate = Number(selected.value);
+    sumRate.textContent = `$${rate} / night (${roomLabel(selected)})`;
+
+    if (checkin.value && checkout.value && outDate > inDate) {
+      const nights = Math.round((outDate - inDate) / 86400000);
+      sumNights.textContent = nights;
+      sumTotal.textContent = `$${nights * rate}`;
+    } else {
+      sumNights.textContent = '—';
+      sumTotal.textContent = '—';
+    }
+  }
+
+  checkin.addEventListener('change', updateSummary);
+  checkout.addEventListener('change', updateSummary);
+  roomInputs.forEach(r => r.addEventListener('change', updateSummary));
+
+  document.getElementById('reservation-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!checkin.value || !checkout.value) {
+      alert('Please choose both a check-in and check-out date.');
+      return;
+    }
+    // In the full build this hands off to the Reservation Summary page (Elvia).
+    window.location.href = 'summary.html';
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,420 @@
+/* ===========================================================
+   Moffat Bay Lodge — Design Tokens
+   A Pacific Northwest island lodge on Joviedsa Island, WA.
+   Palette pulled from the bay itself: evergreen slopes, fog
+   over water, driftwood on the tideline, and firelight at dusk.
+=========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --moss: #2F3E2E;      /* deep evergreen — headers, nav, footer */
+  --fog: #EDE9E1;        /* soft warm fog — page background */
+  --driftwood: #A9967D;  /* muted tan — borders, secondary text */
+  --tide: #4A6670;       /* slate teal — links, secondary accent */
+  --ember: #C77B49;      /* firelight amber — primary CTA */
+  --ink: #1C2321;        /* near-black — body text */
+  --white: #FFFFFF;
+
+  --display: 'Fraunces', serif;
+  --body: 'Public Sans', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--body);
+  color: var(--ink);
+  background: var(--fog);
+  line-height: 1.5;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--tide); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--moss);
+  line-height: 1.1;
+}
+
+/* ---------- Nav ---------- */
+.site-nav {
+  background: var(--moss);
+  padding: 1.1rem 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-nav .brand {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  color: var(--fog);
+  letter-spacing: 0.02em;
+}
+
+.site-nav .brand span { color: var(--ember); }
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  color: var(--fog);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.site-nav a:hover { color: var(--ember); text-decoration: none; }
+
+.site-nav .nav-cta {
+  background: var(--ember);
+  color: var(--white);
+  padding: 0.5rem 1.1rem;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.site-nav .nav-cta:hover { background: #B56A3A; color: var(--white); }
+
+/* ---------- Signature tideline divider ---------- */
+.tideline {
+  width: 100%;
+  height: 28px;
+  display: block;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(180deg, #3B4D3A 0%, var(--moss) 100%);
+  color: var(--fog);
+  padding: 5.5rem 5% 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(199,123,73,0.16), transparent),
+    radial-gradient(ellipse 50% 35% at 15% 85%, rgba(74,102,112,0.35), transparent);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 620px;
+  position: relative;
+}
+
+.hero-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.hero-image {
+  flex: 1 1 380px;
+  max-width: 480px;
+  position: relative;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgba(216,213,201,0.25);
+}
+
+.hero .eyebrow {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--driftwood);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  margin-bottom: 1.1rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #D8D5C9;
+  max-width: 480px;
+  margin-bottom: 2rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--ember);
+  color: var(--white);
+  font-weight: 600;
+  padding: 0.85rem 1.8rem;
+  border-radius: 2px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: var(--body);
+}
+
+.btn-primary:hover { background: #B56A3A; text-decoration: none; }
+
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: var(--fog);
+  font-weight: 600;
+  padding: 0.8rem 1.6rem;
+  border-radius: 2px;
+  border: 1px solid var(--driftwood);
+  margin-left: 0.75rem;
+  font-family: var(--body);
+}
+
+.btn-secondary:hover { border-color: var(--fog); text-decoration: none; }
+
+/* ---------- Sections ---------- */
+section { padding: 4rem 5%; }
+
+.section-inner { max-width: 1100px; margin: 0 auto; }
+
+.eyebrow-light {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tide);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.section-heading {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin-bottom: 0.75rem;
+}
+
+.section-sub {
+  color: #4A5450;
+  max-width: 560px;
+  margin-bottom: 2.5rem;
+}
+
+/* card grid */
+.grid-3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.grid-3 .card {
+  flex: 1 1 280px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid #DEDACE;
+  padding: 1.75rem;
+  border-radius: 3px;
+}
+
+.card .tag {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ember);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+.card p { color: #4A5450; font-size: 0.95rem; }
+
+/* room / price band */
+.price-band {
+  background: var(--moss);
+  color: var(--fog);
+}
+
+.price-band .section-heading, .price-band h2 { color: var(--white); }
+.price-band .eyebrow-light { color: var(--ember); }
+.price-band .section-sub { color: #C7C3B7; }
+
+.price-row {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.price-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(216,213,201,0.2);
+  padding: 1.5rem;
+  flex: 1;
+  min-width: 200px;
+  border-radius: 3px;
+}
+
+.price-card .amount {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  color: var(--white);
+}
+
+.price-card .amount span { font-family: var(--body); font-size: 0.95rem; color: var(--driftwood); }
+
+.price-card .room { font-weight: 600; margin-bottom: 0.35rem; }
+
+/* footer */
+footer {
+  background: var(--ink);
+  color: #B9B5A9;
+  padding: 3rem 5% 2rem;
+  font-size: 0.9rem;
+}
+
+footer .footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+footer .brand { font-family: var(--display); color: var(--fog); font-size: 1.2rem; margin-bottom: 0.5rem; }
+footer .brand span { color: var(--ember); }
+footer ul { list-style: none; }
+footer li { margin-bottom: 0.4rem; }
+footer a { color: #B9B5A9; }
+footer a:hover { color: var(--ember); }
+
+/* ---------- Forms (reservation page) ---------- */
+.form-card {
+  background: var(--white);
+  border: 1px solid #DEDACE;
+  border-radius: 3px;
+  padding: 2.5rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-row .field {
+  flex: 1 1 220px;
+}
+
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.field.full { grid-column: 1 / -1; }
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--moss);
+}
+
+.field select, .field input {
+  font-family: var(--body);
+  font-size: 0.95rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #CFCABC;
+  border-radius: 2px;
+  background: var(--fog);
+  color: var(--ink);
+}
+
+.field select:focus, .field input:focus {
+  outline: 2px solid var(--tide);
+  outline-offset: 1px;
+}
+
+.helper { font-size: 0.8rem; color: var(--driftwood); }
+
+.room-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.room-option {
+  flex: 1 1 45%;
+}
+
+.room-option {
+  border: 1px solid #DEDACE;
+  border-radius: 3px;
+  padding: 1rem;
+  cursor: pointer;
+  background: var(--fog);
+}
+
+.room-option input { margin-right: 0.5rem; }
+
+.room-option .room-name { font-weight: 600; }
+.room-option .room-price { font-family: var(--mono); font-size: 0.85rem; color: var(--tide); }
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.summary-box {
+  background: var(--fog);
+  border: 1px dashed var(--driftwood);
+  border-radius: 3px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.summary-box .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #DEDACE;
+  font-size: 0.92rem;
+}
+
+.summary-box .row:last-child { border-bottom: none; font-weight: 700; color: var(--moss); }
+
+/* Reservation lookup and summary */
+.compact-hero{padding:3.75rem 5% 3rem}.compact-hero h1{font-size:clamp(2rem,4vw,2.8rem)}.lookup-card{max-width:650px}.lookup-intro{margin-bottom:1.75rem}.lookup-field{margin-bottom:1.25rem}
+.btn-outline{background:transparent;color:var(--tide);font:600 1rem var(--body);padding:.8rem 1.6rem;border:1px solid var(--driftwood);border-radius:2px;cursor:pointer}.btn-outline:hover{border-color:var(--tide);background:#F7F4EE}
+.form-message{display:none;padding:.8rem 1rem;margin-top:.5rem;border-radius:2px;font-size:.9rem}.form-message.visible{display:block}.form-message.error{color:#7A2E2E;background:#FBEAEA;border:1px solid #E3B9B9}.form-message.success{color:#244A2A;background:#E8F3E9;border:1px solid #B8D4BB}.support-note{margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid #DEDACE;color:#4A5450;font-size:.88rem}
+.reservation-card{max-width:850px;margin:0 auto;padding:2.5rem;background:var(--white);border:1px solid #DEDACE;border-radius:3px}.summary-heading-row{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:2rem}.summary-heading-row h2{font-size:clamp(1.55rem,3vw,2rem)}.status-badge{background:#E8F3E9;border:1px solid #B8D4BB;color:#244A2A;padding:.4rem .75rem;border-radius:999px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #DEDACE;border-radius:3px;overflow:hidden}.detail-item{padding:1.1rem 1.25rem;background:var(--fog);border-bottom:1px solid #DEDACE}.detail-item:nth-child(odd){border-right:1px solid #DEDACE}.detail-item:nth-last-child(-n+2){border-bottom:none}.detail-item span,.detail-item small{display:block}.detail-item span{color:var(--tide);font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem}.detail-item strong{color:var(--moss)}.detail-item small{color:#59635F;margin-top:.15rem}
+.cost-summary{margin-top:2rem;padding:1.5rem;border:1px solid #DEDACE;border-radius:3px}.cost-summary h3{margin-bottom:.8rem}.cost-row{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;color:#4A5450}.cost-row.total{margin-top:.4rem;padding-top:.9rem;border-top:1px solid #CFCABC;color:var(--moss);font-weight:700;font-size:1.08rem}.summary-actions{align-items:center;flex-wrap:wrap}.text-action{font-weight:600;padding:.8rem .4rem}.prototype-note{margin-top:1.5rem;color:#69716E;font-size:.82rem}
+@media(max-width:620px){.details-grid{grid-template-columns:1fr}.detail-item:nth-child(odd){border-right:none}.detail-item:nth-last-child(-n+2){border-bottom:1px solid #DEDACE}.detail-item:last-child{border-bottom:none}.summary-heading-row{flex-direction:column}.form-card,.reservation-card{padding:1.5rem}}@media print{.site-nav,.hero,.tideline,footer,.summary-actions,.prototype-note{display:none}body,section{background:white;padding:0}.reservation-card{border:none;max-width:none}}
